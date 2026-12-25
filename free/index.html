@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Free time · Branda</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="apple-itunes-app" content="app-id=1437022581">
+  <link rel="icon" type="image/png" href="../assets/img/icon/BrandaLogo18.png">
+  <style>
+    :root { color-scheme: light dark; --blue: #003478; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      background: #f6f5f2; color: #1a1a1a; padding: 24px;
+    }
+    main { max-width: 380px; width: 100%; text-align: center; }
+    img { width: 72px; height: 72px; border-radius: 16px; }
+    h1 { font-size: 24px; margin: 16px 0 8px; }
+    p { font-size: 17px; line-height: 1.4; color: #555; margin: 0 0 24px; }
+    a.button {
+      display: block; padding: 15px; border-radius: 14px; font-size: 17px; font-weight: 600;
+      text-decoration: none; margin-bottom: 12px;
+    }
+    .primary { background: var(--blue); color: #fff; }
+    .secondary { background: rgba(0, 52, 120, 0.1); color: var(--blue); }
+    small { display: block; color: #777; font-size: 13px; line-height: 1.4; margin-top: 20px; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #111; color: #f2f2f2; }
+      p { color: #bbb; }
+      small { color: #999; }
+      .secondary { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="../assets/img/icon/logo.png" alt="">
+    <h1 id="title">A friend shared their free time</h1>
+    <p id="body">Open it in Branda to see when you're both free.</p>
+    <a class="button primary" id="open" href="branda://free">Open in Branda</a>
+    <a class="button secondary" href="https://apps.apple.com/app/id1437022581">Get Branda on the App Store</a>
+    <small>The schedule is stored in this link only. It isn't sent to or saved on any server.</small>
+  </main>
+  <script>
+    // The schedule is in the #fragment, which browsers never send to the server.
+    var match = location.hash.match(/[#&]d=([A-Za-z0-9_-]+)/);
+    var open = document.getElementById("open");
+    if (match) {
+      var appLink = "branda://free?d=" + match[1];
+      open.href = appLink;
+      location.href = appLink;
+    } else {
+      document.getElementById("title").textContent = "This link is incomplete";
+      document.getElementById("body").textContent =
+        "Part of it may have been cut off. Ask your friend to send it again from Branda.";
+      open.style.display = "none";
+    }
+  </script>
+</body>
+</html>
